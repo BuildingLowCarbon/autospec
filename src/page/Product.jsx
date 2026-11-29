@@ -1,169 +1,92 @@
-import React, { useEffect, useState, useContext, useMemo } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Header from '../components/Header';
-import translations from '../language/translations';
 import LangContext from '../context/LangContext';
 import loadProducts from '../utils/loadProducts';
 import loadMaterials from '../utils/loadMaterials';
-import { calculateProductKbobIndicators } from '../utils/kbobIndicators';
+import { calculateProductKbobIndicators, getKbobName } from '../utils/kbobIndicators';
+import { localizedResourceField, resourceNumber, resourceUnit } from '../utils/resourceLocalization';
+import { DetailMetric, DetailRows, DetailSection, ImpactSummary, PHYSICAL_FIELDS, physicalRows, resourceDetailText, resourceFieldLabel } from '../components/ResourceDetails';
 
-function Product() {
+export default function Product() {
   const { id } = useParams();
+  const { lang } = useContext(LangContext);
   const [product, setProduct] = useState(null);
   const [materials, setMaterials] = useState([]);
-  const { lang, setLang } = useContext(LangContext);
-  const t = translations[lang];
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const t = resourceDetailText(lang);
 
   useEffect(() => {
-    const fetchData = async () => {
-      const [prods, mats] = await Promise.all([loadProducts(), loadMaterials()]);
+    let active = true;
+    setLoading(true);
+    setError(false);
+    Promise.all([loadProducts(), loadMaterials()]).then(([products, mats]) => {
+      if (!active) return;
       setMaterials(mats);
-      const found = prods.find((p) => String(p.id) === String(id));
-      setProduct(found || null);
-    };
-    fetchData();
+      setProduct(products.find((item) => String(item.id) === String(id)) || null);
+    }).catch(() => { if (active) setError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, [id]);
 
-  const materialById = useMemo(() => new Map(materials.map((m) => [String(m.id), m])), [materials]);
-  const kbobIndicators = useMemo(() => calculateProductKbobIndicators(product, materials), [product, materials]);
+  const materialById = useMemo(() => new Map(materials.map((material) => [String(material.id), material])), [materials]);
+  const indicators = useMemo(() => calculateProductKbobIndicators(product, materials), [product, materials]);
+  const name = localizedResourceField(product, lang) || t.unnamed;
+  const description = localizedResourceField(product, lang, 'description');
+  const dimensionFields = ['thickness_mm', 'width_mm', 'length_mm'];
+  const dimensions = product?.dimensions && dimensionFields.some((key) => product.dimensions[key] !== null && product.dimensions[key] !== undefined)
+    ? `${dimensionFields.map((key) => resourceNumber(product.dimensions[key], lang, 2)).join(' × ')} mm` : null;
+  const references = product ? [
+    [t.workingtitle, localizedResourceField(product, lang, 'workingtitle')],
+    [resourceFieldLabel('id', lang), <code>{product.id}</code>],
+    [t.unit, resourceUnit(product.unit)],
+    [resourceFieldLabel('kbobId', lang), product.kbobId],
+    [t.kbobName, getKbobName(product.kbobId, lang)],
+    [resourceFieldLabel('siaId', lang), product.siaId],
+    ...['productTypeId', 'productCategoryId', 'functionId'].map((key) => [resourceFieldLabel(key, lang), product[key]]),
+    [t.dimensions, dimensions],
+    [t.source, [product.source?.name || product.source?.databaseId, product.source?.externalId].filter(Boolean).join(' · ')],
+  ] : [];
 
-  if (!product) return <p>Chargement...</p>;
-
-  const { workingtitle, unit, kbobId, siaId, productTypeId, productCategoryId, functionId, declaredProperties, dimensions, source, composition, calculatedProperties } =
-    product;
-
-  const formatNumber = (value, decimals) => {
-    if (value === null || value === undefined || value === '') return 'N/A';
-    const num = Number(value);
-    if (Number.isNaN(num)) return 'N/A';
-    return num.toFixed(decimals);
-  };
-  const formatGwp = (value) => value === null
-    ? 'N/A'
-    : `${Number(value).toLocaleString('fr-CH', { maximumFractionDigits: 4 })} kg CO₂-eq/${kbobIndicators.ref || unit || 'unité'}`;
-
-  const renderMaterialLink = (materialRef) => {
-    const mat = materialById.get(String(materialRef?.id));
-    const label = materialRef?.workingtitle || mat?.workingtitle || materialRef?.id || 'Matériau';
-    if (mat) {
-      return <Link to={`/material/${mat.id}`}>{label}</Link>;
-    }
-    if (materialRef?.id) {
-      return <Link to={`/material/${materialRef.id}`}>{label}</Link>;
-    }
-    return label;
+  const materialLink = (reference) => {
+    const material = materialById.get(String(reference?.id));
+    const label = localizedResourceField(material, lang) || localizedResourceField(reference, lang) || reference?.id || t.material;
+    return reference?.id ? <Link to={`/material/${reference.id}`}>{label}</Link> : label;
   };
 
-  return (
-    <>
-      <Header lang={lang} setLang={setLang} />
-      <div style={{ padding: '20px' }}>
-        <h2>Produit</h2>
-        <p>
-          <strong>{workingtitle || 'Sans nom'}</strong>
-        </p>
-        <p>
-          <strong>ID :</strong> {product.id}
-        </p>
-        <p>
-          <strong>Unité :</strong> {unit ?? 'N/A'}
-        </p>
-        <p>
-          <strong>KBOB ID :</strong> {kbobId ?? 'N/A'}
-        </p>
-        <p><strong>GWP :</strong> {formatGwp(kbobIndicators.gwp)}</p>
-        <p><strong>GWP-pro :</strong> {formatGwp(kbobIndicators.gwpPro)}</p>
-        <p><strong>GWP-dis :</strong> {formatGwp(kbobIndicators.gwpDis)}</p>
-        <p>
-          <strong>SIA ID :</strong> {siaId ?? 'N/A'}
-        </p>
-        <p>
-          <strong>Type :</strong> {productTypeId ?? 'N/A'}
-        </p>
-        <p>
-          <strong>Catégorie :</strong> {productCategoryId ?? 'N/A'}
-        </p>
-        <p>
-          <strong>Fonction :</strong> {functionId ?? 'N/A'}
-        </p>
-        <p>
-          <strong>Dimensions (mm) :</strong>{' '}
-          {dimensions
-            ? `${formatNumber(dimensions.thickness_mm, 1)} x ${formatNumber(dimensions.width_mm, 2)} x ${formatNumber(dimensions.length_mm, 3)}`
-            : 'N/A'}
-        </p>
-        <div style={{ marginTop: '20px' }}>
-          <h3>Propriété déclarée</h3>
-            <p>
-              <strong>Densité :</strong> {formatNumber(declaredProperties?.density_kg_m3, 1)} kg/m³
-            </p>
-            <p>
-              <strong>λ :</strong> {formatNumber(declaredProperties?.thermalConductivity_W_mK, 3)} W/mK
-            </p>
-            <p>
-              <strong>Chaleur spé. Wh/kgK :</strong> {formatNumber(declaredProperties?.specificHeat_Wh_kgK, 4)}
-            </p>
-            <p>
-              <strong>Chaleur spé. J/kgK :</strong> {formatNumber(declaredProperties?.specificHeat_J_kgK, 0)}
-            </p>
-            <p>
-              <strong>μ (sec) :</strong> {formatNumber(declaredProperties?.waterVaporDiffusionResistanceCoefficientDry, 1)}
-            </p>
-            <p>
-              <strong>μ (humide) :</strong> {formatNumber(declaredProperties?.waterVaporDiffusionResistanceCoefficientWet, 2)}
-            </p>
-            <p>
-              <strong>Classe feu :</strong> {declaredProperties?.fireClassification ?? 'N/A'}
-            </p>
-            <p>
-              <strong>Réaction au feu :</strong> {declaredProperties?.reactionToFire ?? 'N/A'}
-            </p>
+  return <>
+    <Header />
+    <main className="resource-page">
+      <Link to="/">← {t.back}</Link>
+      {loading || error || !product ? <p role="status">{loading ? t.loading : error ? t.error : t.missing}</p> : <>
+        <header className="resource-heading"><div><span className="resource-kind">{t.product}</span><h1>{name}</h1>{description ? <p className="resource-description">{description}</p> : null}</div></header>
+        <div className="resource-metrics">
+          <DetailMetric label={t.density} value={resourceNumber(product.declaredProperties?.density_kg_m3 ?? product.calculatedProperties?.density_kg_m3, lang, 1)} unit="kg/m³" />
+          <DetailMetric label={t.conductivity} value={resourceNumber(product.declaredProperties?.thermalConductivity_W_mK ?? product.calculatedProperties?.thermalConductivity_W_mK, lang, 3)} unit="W/mK" />
+          <DetailMetric label={t.unit} value={resourceUnit(product.unit) || 'N/A'} />
         </div>
-        <div style={{ marginTop: '20px' }}>
-          <h3>Propriété calculée</h3>
-            <p>
-              <strong>Densité calculée :</strong> {formatNumber(calculatedProperties?.density_kg_m3, 1)} kg/m³
-            </p>
-            <p>
-              <strong>λ :</strong> {formatNumber(calculatedProperties?.thermalConductivity_W_mK, 3)} W/mK
-            </p>
-            <p>
-              <strong>Chaleur spé. Wh/kgK :</strong> {formatNumber(calculatedProperties?.specificHeat_Wh_kgK, 4)}
-            </p>
-            <p>
-              <strong>Chaleur spé. J/kgK :</strong> {formatNumber(calculatedProperties?.specificHeat_J_kgK, 1)}
-            </p>
-            <p>
-              <strong>Source :</strong> {source?.databaseId ?? 'N/A'} {source?.externalId ? `(${source.externalId})` : ''}
-            </p>
+        <ImpactSummary indicators={indicators} lang={lang} />
+        <div className="resource-columns">
+          <DetailSection title={t.declared}><DetailRows rows={physicalRows(product.declaredProperties, lang, PHYSICAL_FIELDS.filter((key) => key !== 'thickness_mm'))} /></DetailSection>
+          <DetailSection title={t.calculated}><DetailRows rows={physicalRows(product.calculatedProperties, lang, ['density_kg_m3', 'thermalConductivity_W_mK', 'specificHeat_Wh_kgK', 'specificHeat_J_kgK'])} /></DetailSection>
         </div>
-
-        {Array.isArray(composition) && composition.length > 0 && (
-          <div style={{ marginTop: '20px' }}>
-            <h3>Composition</h3>
-            <ul style={{ listStyle: 'disc', paddingLeft: '20px' }}>
-              {composition.map((item, idx) => (
-                <li key={idx} style={{ marginBottom: '8px' }}>
-                  <div>
-                    <strong>{item.role || 'Rôle'} :</strong> {renderMaterialLink(item.material)}
-                  </div>
-                  {item.quantity && (
-                    <div>
-                      <strong>Quantité :</strong> {formatNumber(item.quantity.value, 2)} {item.quantity.unit}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <p>
-          <Link to="/">← Retour</Link>
-        </p>
-      </div>
-    </>
-  );
+        {product.composition?.length > 0 ? <DetailSection title={t.composition}>
+          <div className="resource-table-scroll"><table className="resource-composition">
+            <thead><tr><th>{t.material}</th><th>{t.role}</th><th>{t.quantity}</th></tr></thead>
+            <tbody>{product.composition.map((item, index) => {
+              const material = materialById.get(String(item.material?.id));
+              const kbobId = material?.kbobId || item.material?.kbobId;
+              return <tr key={index}>
+                <td>{materialLink(item.material)}{kbobId ? <small>KBOB {kbobId} · {getKbobName(kbobId, lang) || 'N/A'}</small> : null}</td>
+                <td>{t[item.role] || item.role || 'N/A'}</td>
+                <td>{resourceNumber(item.quantity?.value, lang, 3)}{item.quantity?.value !== null && item.quantity?.value !== undefined ? ` ${resourceUnit(item.quantity?.unit)}` : ''}{item.fill_strategy === 'remainder_volume' ? <small>{t.remaining}</small> : null}</td>
+              </tr>;
+            })}</tbody>
+          </table></div>
+        </DetailSection> : null}
+        <DetailSection title={t.references}><DetailRows rows={references} /></DetailSection>
+      </>}
+    </main>
+  </>;
 }
-
-export default Product;
-

@@ -8,6 +8,16 @@ const finite = (value) => {
 
 const kbobById = new Map(kbobData.map((item) => [String(item.kbobId), item]));
 
+export const getKbobName = (kbobId, lang = 'fr') => {
+  const item = kbobById.get(String(kbobId ?? ''));
+  if (!item) return '';
+  for (const language of [...new Set([lang, 'fr', 'de', 'en', 'it'])]) {
+    const name = item[`name_${language}`];
+    if (typeof name === 'string' && name.trim()) return name;
+  }
+  return '';
+};
+
 export const getKbobIndicators = (kbobId) => {
   const item = kbobId ? kbobById.get(String(kbobId)) : null;
   if (!item) return { gwp: null, gwpPro: null, gwpDis: null, ref: null };
