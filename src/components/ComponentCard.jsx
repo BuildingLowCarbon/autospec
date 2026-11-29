@@ -26,7 +26,7 @@ const findCapacityRow = (table, pattern) => {
   return table.rows.find((row) => pattern.test(String(row?.label ?? ""))) ?? null;
 };
 
-const getFloorSpan = (item, rating) => {
+export const getFloorSpan = (item, rating) => {
   const fire = item?.fire_resistance ?? {};
   const table = fire.wood_capacity_table?.type === "floor_span"
     ? fire.wood_capacity_table
@@ -98,9 +98,9 @@ function ValueRow({ label, value, unit, invalid = false }) {
   const display = value === null || value === undefined || value === "" ? "N/A" : value;
   const hasValue = value !== null && value !== undefined && value !== "";
   return (
-    <div style={styles.row}>
+    <div className="component-card-value-row" style={styles.row}>
       <div style={styles.rowLabel}>{label} :</div>
-      <div style={{ ...styles.rowValue, ...(invalid ? styles.invalidValue : {}) }}>
+      <div className="component-card-value" style={{ ...styles.rowValue, ...(invalid ? styles.invalidValue : {}) }}>
         {display}
         {hasValue ? <span style={styles.rowUnit}>&nbsp;{unit}</span> : null}
       </div>
@@ -116,9 +116,16 @@ export default function ComponentCard({
   onDetails,
   t = {},
   failedFilters = [],
+  valueOverrides = {},
+  titleOverride,
+  subtitle,
+  extraActions,
+  preview,
+  ignored = false,
+  onIgnore,
 }) {
   const layers = item?.structure?.layers ?? [];
-  const title =
+  const title = titleOverride ?? (
     item?.translations?.[lang]?.name ||
     item?.translations?.fr?.name ||
     item?.translations?.de?.name ||
@@ -127,19 +134,19 @@ export default function ComponentCard({
     item?.serialNo ||
     item?.source?.externalId ||
     item?.id ||
-    "";
+    "");
   const sourceReference = item?.source?.externalId ?? null;
   const category = categoriesData.categories.find((entry) => entry.id === item?.categoryId);
   const subcategoryLabel = getSubcategoryLabel(category, getComponentSubcategoryId(item), lang);
 
-  const thickness = formatNumber(item?.thickness_mm, 0);
-  const weight = formatNumber(item?.weight_kg_m2, 0);
-  const uValue = formatNumber(item?.uValue_W_m2K, 3);
-  const gwp = formatNumber(item?.gwp_kgco2e_m2, 1);
+  const thickness = valueOverrides.thickness ?? formatNumber(item?.thickness_mm, 0);
+  const weight = valueOverrides.weight ?? formatNumber(item?.weight_kg_m2, 0);
+  const uValue = valueOverrides.uValue ?? formatNumber(item?.uValue_W_m2K, 3);
+  const gwp = valueOverrides.gwp ?? formatNumber(item?.gwp_kgco2e_m2, 1);
 
   const acoustic = getAcousticInsulation(item);
-  const airborne = formatNumber(acoustic.rwCorrected, 0);
-  const impact = formatNumber(acoustic.lnwCorrected, 0);
+  const airborne = valueOverrides.rw ?? formatNumber(acoustic.rwCorrected, 0);
+  const impact = valueOverrides.lnw ?? formatNumber(acoustic.lnwCorrected, 0);
   const isFloor = item?.categoryId === "floor_assembly";
   const isLoadBearingWall = ["outer_wall", "inner_wall"].includes(item?.categoryId);
   const ratings = ["R0", "R30", "R60"];
@@ -155,10 +162,11 @@ export default function ComponentCard({
   const pxPerMmX = DEFAULT_PX_PER_MM_X * svgScale;
 
   return (
-    <div style={styles.card}>
+    <div style={{ ...styles.card, ...(ignored ? { opacity: 0.55 } : {}) }}>
       <div style={styles.header}>
         <div style={styles.titleBlock}>
           <div style={styles.title}>{title}</div>
+          {subtitle ? <div style={styles.sourceReference}>{subtitle}</div> : null}
           {sourceReference ? <div style={styles.sourceReference}>{sourceReference}</div> : null}
           {subcategoryLabel ? <span style={styles.tag}>{subcategoryLabel}</span> : null}
         </div>
@@ -169,17 +177,19 @@ export default function ComponentCard({
               checked={selected}
               onChange={onToggle}
             />
-            <span style={{ marginLeft: 6 }}>{t.selected_label ?? "Select"}</span>
+            <span style={{ marginLeft: 6 }}>{t.selected_label ?? "Sélectionner"}</span>
           </label>
+          {onIgnore ? <label style={styles.checkboxLabel}><input type="checkbox" checked={ignored} onChange={(event) => onIgnore(event.target.checked)} /><span style={{ marginLeft: 6 }}>{t.ignore_label ?? 'Ignorer'}</span></label> : null}
+          {extraActions}
           <button type="button" onClick={onDetails} style={styles.detailsBtn}>
             {t.details ?? "Details"}
           </button>
         </div>
       </div>
 
-      <div style={styles.body}>
+      <div className="component-card-body" style={styles.body}>
         <div style={styles.left}>
-          {layers.length > 0 ? (
+          {preview ?? (layers.length > 0 ? (
             <div style={styles.previewStack}>
               <div style={styles.previewBox}>
                 <ViewSVG
@@ -204,11 +214,11 @@ export default function ComponentCard({
             </div>
           ) : (
             <div style={styles.noPreview}>No preview</div>
-          )}
+          ))}
         </div>
 
         <div style={styles.right}>
-          <div style={styles.infoBox}>
+          <div className="component-card-info" style={styles.infoBox}>
             <div style={styles.mainValues}>
               <ValueRow label={t.thickness ?? "Thickness"} value={thickness} unit="mm" invalid={failed.has("thickness")} />
               <ValueRow label={t.weight ?? "Weight"} value={weight} unit="kg/m2" />
@@ -238,7 +248,7 @@ export default function ComponentCard({
                     <ValueRow
                       key={rating}
                       label={`${t.max_span ?? "Max. span"} ${rating}`}
-                      value={formatNumber(getFloorSpan(item, rating), 2)}
+                      value={valueOverrides[`span:${rating}`] ?? formatNumber(getFloorSpan(item, rating), 2)}
                       unit="m"
                       invalid={failed.has(`span:${rating}`)}
                     />
@@ -253,7 +263,7 @@ export default function ComponentCard({
                     <ValueRow
                       key={rating}
                       label={rating}
-                      value={formatNumber(getWallLinearResistance(item, rating), 1)}
+                      value={valueOverrides[`linearResistance:${rating}`] ?? formatNumber(getWallLinearResistance(item, rating), 1)}
                       unit="kN/m"
                       invalid={failed.has(`linearResistance:${rating}`)}
                     />

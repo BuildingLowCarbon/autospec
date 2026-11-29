@@ -8865,10 +8865,10 @@
     "parent": null,
     "serialNo": null,
     "categoryId": "flat_roof_shed_roof",
-    "thickness_mm": 500,
-    "weight_kg_m2": 575.3008917197453,
-    "uValue_W_m2K": 0.14229679346757904,
-    "gwp_kgco2e_m2": 287.07047006369424,
+    "thickness_mm": 494.6,
+    "weight_kg_m2": 570.3328917197452,
+    "uValue_W_m2K": 0.14262890386955704,
+    "gwp_kgco2e_m2": 231.13079006369426,
     "spanMax_m": null,
     "claddingId": null,
     "sheathingId": null,
@@ -8909,15 +8909,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier concassé"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -8935,7 +8939,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.011"
         },
         {
           "order": 1,
@@ -8947,15 +8952,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier rond"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -8973,83 +8982,94 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.012"
         },
         {
           "order": 2,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Couche de protection",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 3,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Protection des racines",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 4,
@@ -9061,15 +9081,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Lé d'étanchéité polyoléfine (FPO)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9087,7 +9111,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.005"
         },
         {
           "order": 5,
@@ -9099,15 +9124,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Polystyrène expansé (EPS), ρ 30 [kg/m3]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9125,7 +9154,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "10.004"
         },
         {
           "order": 6,
@@ -9137,15 +9167,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Barrière de vapeur bitumineuse"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9163,7 +9197,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.001"
         },
         {
           "order": 7,
@@ -9175,15 +9210,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Dalle en béton d=18cm (Fe 80kg/m3) [m2]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9202,7 +9241,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 15,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": null
         },
         {
           "order": 8,
@@ -9214,15 +9254,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Enduit minéral"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9240,7 +9284,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "kbobId": "04.001"
         }
       ],
       "systemTypeId": "concrete"
@@ -9279,10 +9324,10 @@
     "parent": null,
     "serialNo": null,
     "categoryId": "flat_roof_shed_roof",
-    "thickness_mm": 460,
-    "weight_kg_m2": 574.1008917197453,
-    "uValue_W_m2K": 0.15721049281934624,
-    "gwp_kgco2e_m2": 267.1024700636943,
+    "thickness_mm": 454.6,
+    "weight_kg_m2": 569.1328917197452,
+    "uValue_W_m2K": 0.1576159654601748,
+    "gwp_kgco2e_m2": 211.16279006369425,
     "spanMax_m": null,
     "claddingId": null,
     "sheathingId": null,
@@ -9323,15 +9368,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier concassé"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9349,7 +9398,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.011"
         },
         {
           "order": 1,
@@ -9361,15 +9411,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier rond"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9387,83 +9441,94 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.012"
         },
         {
           "order": 2,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Couche de protection",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 3,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Protection des racines",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 4,
@@ -9475,15 +9540,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Lé d'étanchéité polyoléfine (FPO)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9501,7 +9570,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.005"
         },
         {
           "order": 5,
@@ -9513,15 +9583,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Polyuréthane (PUR/PIR), ρ 30 [kg/m3]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9539,7 +9613,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "10.006"
         },
         {
           "order": 6,
@@ -9551,15 +9626,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Barrière de vapeur bitumineuse"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9577,7 +9656,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.001"
         },
         {
           "order": 7,
@@ -9589,15 +9669,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Dalle en béton d=18cm (Fe 80kg/m3) [m2]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9616,7 +9700,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 15,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": null
         },
         {
           "order": 8,
@@ -9628,15 +9713,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Enduit minéral"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9654,7 +9743,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "kbobId": "04.001"
         }
       ],
       "systemTypeId": "concrete"
@@ -9693,10 +9783,10 @@
     "parent": null,
     "serialNo": null,
     "categoryId": "flat_roof_shed_roof",
-    "thickness_mm": 540,
-    "weight_kg_m2": 611.6008917197453,
-    "uValue_W_m2K": 0.17982705244963187,
-    "gwp_kgco2e_m2": 288.8524700636943,
+    "thickness_mm": 534.6,
+    "weight_kg_m2": 606.6328917197452,
+    "uValue_W_m2K": 0.18035777766398298,
+    "gwp_kgco2e_m2": 232.91279006369425,
     "spanMax_m": null,
     "claddingId": null,
     "sheathingId": null,
@@ -9737,15 +9827,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier concassé"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9763,7 +9857,9 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "03.011"
         },
         {
           "order": 1,
@@ -9775,15 +9871,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier rond"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9801,83 +9901,97 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "03.012"
         },
         {
           "order": 2,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Couche de protection",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "09.008"
         },
         {
           "order": 3,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Protection des racines",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "09.008"
         },
         {
           "order": 4,
@@ -9889,15 +10003,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Lé d'étanchéité polyoléfine (FPO)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9915,7 +10033,9 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "09.005"
         },
         {
           "order": 5,
@@ -9927,15 +10047,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Verre cellulaire, ρ 110 [kg/m3]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9953,7 +10077,9 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "10.007"
         },
         {
           "order": 6,
@@ -9965,15 +10091,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Barrière de vapeur bitumineuse"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -9991,7 +10121,9 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "isSupportStructure": false,
+          "kbobId": "09.001"
         },
         {
           "order": 7,
@@ -10003,15 +10135,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Dalle en béton d=18cm (Fe 80kg/m3) [m2]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10030,7 +10166,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 15,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": null
         },
         {
           "order": 8,
@@ -10042,15 +10179,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Enduit minéral"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10068,7 +10209,9 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "isSupportStructure": false,
+          "kbobId": "04.001"
         }
       ],
       "systemTypeId": "concrete"
@@ -10107,10 +10250,10 @@
     "parent": null,
     "serialNo": null,
     "categoryId": "flat_roof_shed_roof",
-    "thickness_mm": 500,
-    "weight_kg_m2": 595.1008917197453,
-    "uValue_W_m2K": 0.16259178430110488,
-    "gwp_kgco2e_m2": 219.32807006369427,
+    "thickness_mm": 494.6,
+    "weight_kg_m2": 590.1328917197452,
+    "uValue_W_m2K": 0.16302552885493832,
+    "gwp_kgco2e_m2": 163.38839006369426,
     "spanMax_m": null,
     "claddingId": null,
     "sheathingId": null,
@@ -10151,15 +10294,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier concassé"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10177,7 +10324,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.011"
         },
         {
           "order": 1,
@@ -10189,15 +10337,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier rond"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10215,83 +10367,94 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.012"
         },
         {
           "order": 2,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Couche de protection",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 3,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Protection des racines",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 4,
@@ -10303,15 +10466,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Lé d'étanchéité polyoléfine (FPO)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10329,7 +10496,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.005"
         },
         {
           "order": 5,
@@ -10341,15 +10509,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Panneau isolant Flumroc PRIMA (40-400 mm), λ 0.038 (valeur déclarée contrôlée)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10367,7 +10539,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "10.008.01"
         },
         {
           "order": 6,
@@ -10379,15 +10552,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Barrière de vapeur bitumineuse"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10405,7 +10582,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.001"
         },
         {
           "order": 7,
@@ -10417,15 +10595,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Dalle en béton d=18cm (Fe 80kg/m3) [m2]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10444,7 +10626,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 15,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": null
         },
         {
           "order": 8,
@@ -10456,15 +10639,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Enduit minéral"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10482,7 +10669,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "kbobId": "04.001"
         }
       ],
       "systemTypeId": "concrete"
@@ -10521,10 +10709,10 @@
     "parent": null,
     "serialNo": null,
     "categoryId": "flat_roof_shed_roof",
-    "thickness_mm": 440,
-    "weight_kg_m2": 572.3808917197453,
-    "uValue_W_m2K": 0.17012184253894483,
-    "gwp_kgco2e_m2": 186.75047006369428,
+    "thickness_mm": 434.5,
+    "weight_kg_m2": 567.3208917197453,
+    "uValue_W_m2K": 0.17060557144162913,
+    "gwp_kgco2e_m2": 129.77487006369427,
     "spanMax_m": null,
     "claddingId": null,
     "sheathingId": null,
@@ -10565,15 +10753,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier concassé"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10591,7 +10783,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.011"
         },
         {
           "order": 1,
@@ -10603,15 +10796,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Gravier rond"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10629,83 +10826,94 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "03.012"
         },
         {
           "order": 2,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Couche de protection",
-          "thickness_mm": 3,
+          "thickness_mm": 0.3,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.27599999999999997,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 3.1077599999999994,
+          "thermalResistance_m2K_W": 0.000909090909090909,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.5538799999999997,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 3,
           "productId": "D6F02FE8-A315-4B12-87DA-90823A75C4F2",
           "role": "Protection des racines",
-          "thickness_mm": 3,
+          "thickness_mm": 0.2,
           "width_mm": null,
           "spacing_mm": null,
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Voile de polyéthylène (PE)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
           "structure": "on-lying",
-          "weight_kg_m2": 2.7600000000000002,
+          "weight_kg_m2": 0.184,
           "reactionToFire": null,
           "lifetime": 40,
           "eccc": null,
           "colorCode": null,
-          "gwp_kgco2e_m2": 31.0776,
-          "thermalResistance_m2K_W": 0.00909090909090909,
+          "gwp_kgco2e_m2": 2.07184,
+          "thermalResistance_m2K_W": 0.0006060606060606061,
           "ecccId": "F01.02",
           "ecccDescription": "Toitures plates",
-          "baseGwp_kgco2e_m2": 15.5388,
+          "baseGwp_kgco2e_m2": 1.03592,
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.008"
         },
         {
           "order": 4,
@@ -10717,15 +10925,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Lé d'étanchéité polyoléfine (FPO)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10743,7 +10955,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.005"
         },
         {
           "order": 5,
@@ -10755,15 +10968,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "swissporLAMBDA Roof (50-300 mm), λ 0.029 (valeur déclarée contrôlée)"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10781,7 +10998,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "10.004.01"
         },
         {
           "order": 6,
@@ -10793,15 +11011,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Barrière de vapeur bitumineuse"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10819,7 +11041,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": null,
-          "time_burning_min": null
+          "time_burning_min": null,
+          "kbobId": "09.001"
         },
         {
           "order": 7,
@@ -10831,15 +11054,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Dalle en béton d=18cm (Fe 80kg/m3) [m2]"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10858,7 +11085,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 15,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": null
         },
         {
           "order": 8,
@@ -10870,15 +11098,19 @@
           "fiberDirection": null,
           "translations": {
             "fr": {
+              "name": "",
               "description": "Enduit minéral"
             },
             "de": {
+              "name": "",
               "description": ""
             },
             "it": {
+              "name": "",
               "description": ""
             },
             "en": {
+              "name": "",
               "description": ""
             }
           },
@@ -10896,7 +11128,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "kbobId": "04.001"
         }
       ],
       "systemTypeId": "concrete"

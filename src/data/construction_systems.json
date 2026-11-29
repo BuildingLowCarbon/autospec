@@ -2,7 +2,7 @@
   "systems": [
     {
       "id": "concrete",
-      "label": { "fr": "Construction en béton", "de": "Betonbau", "en": "Concrete construction", "it": "Costruzione in calcestruzzo" }
+      "label": { "fr": "Béton", "de": "Beton", "en": "Concrete", "it": "Calcestruzzo" }
     },
     {
       "id": "masonry",
@@ -100,24 +100,6 @@
         "de": "Holz-Beton-Verbunddecke",
         "en": "Timber-concrete composite floor",
         "it": "Solaio misto legno-calcestruzzo"
-      }
-    },
-    {
-      "id": "concrete",
-      "label": {
-        "fr": "Béton",
-        "de": "Beton",
-        "en": "Concrete",
-        "it": "Calcestruzzo"
-      }
-    },
-    {
-      "id": "masonry",
-      "label": {
-        "fr": "Maçonnerie",
-        "de": "Mauerwerk",
-        "en": "Masonry",
-        "it": "Muratura"
       }
     }
   ]

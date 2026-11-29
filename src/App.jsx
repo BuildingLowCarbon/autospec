@@ -13,6 +13,7 @@ import Profile from './page/Profile';
 import Organizations from './page/Organizations';
 import MaterialEditor from './page/MaterialEditor';
 import MyBuildings from './page/MyBuildings';
+import Statistics from './page/Statistics';
 import ComponentGroup from './page/ComponentGroup';
 import React, { useState } from 'react';
 import LangContext from './context/LangContext';
@@ -34,6 +35,7 @@ function App() {
                 <Route path="/tbz-result" element={<TbzResult />} />
                 <Route path="/element/:id" element={<Element />} />
                 <Route path="/building" element={<Building />} />
+                <Route path="/statistics" element={<ProtectedRoute permission="dashboard"><Statistics /></ProtectedRoute>} />
                 <Route path="/material/:id" element={<Material />} />
                 <Route path="/product/:id" element={<Product />} />
                 <Route element={<ProtectedRoute permission="app" />}>

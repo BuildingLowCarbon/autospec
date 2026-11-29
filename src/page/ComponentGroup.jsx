@@ -121,7 +121,8 @@ export default function ComponentGroup() {
   const draft = readBuildingDraft(context.projectSessionKey);
   const canEditSelection = Boolean(descriptor && draft && draft.id === context.projectId);
   const selected = descriptor ? hasSelectedGroup(selectionState, descriptor) : false;
-  const ignored = descriptor ? (selectionState.ignoredGroupIds || []).includes(groupDescriptorIdentity(descriptor)) : false;
+  const ignored = descriptor ? (selectionState.ignoredGroupIds || []).includes(groupDescriptorIdentity(descriptor))
+    || (descriptor.memberIds?.length > 0 && descriptor.memberIds.every((id) => (selectionState.ignoredComponentIds || []).includes(id))) : false;
   const changeSelection = (action, checked) => {
     const currentDraft = readBuildingDraft(context.projectSessionKey);
     if (!currentDraft || currentDraft.id !== context.projectId) return;
@@ -129,6 +130,15 @@ export default function ComponentGroup() {
     const next = action === 'ignore'
       ? setGroupIgnored(currentDraft.state, proposed, checked)
       : setGroupSelected(currentDraft.state, proposed, checked);
+    const memberIds = new Set(proposed.memberIds || []);
+    if (action === 'ignore' || checked) {
+      next.ignoredComponentIds = action === 'ignore' && checked
+        ? [...new Set([...(currentDraft.state.ignoredComponentIds || []), ...memberIds])]
+        : (currentDraft.state.ignoredComponentIds || []).filter((id) => !memberIds.has(id));
+    }
+    if (action === 'ignore' && checked) {
+      next.selectedItemIds = (next.selectedItemIds || []).filter((id) => !memberIds.has(id));
+    }
     writeBuildingDraft(context.projectSessionKey, { ...currentDraft, state: next, dirty: true });
     setSelectionState(next);
     setSelectionMessage('Choix conservé dans le brouillon du bâtiment.');
@@ -182,7 +192,7 @@ export default function ComponentGroup() {
       {group ? <>
         <header className="component-group-page-header"><div><small>Comparaison des variantes</small><h1>{structureTitle || 'Structure non identifiée'}</h1><p>{group.variants.length} variante{group.variants.length > 1 ? 's' : ''}, dont {matching.length} correspondant aux filtres du bâtiment. Seules les différences sont affichées.</p></div></header>
         {context.filterSummary?.length ? <section className="component-group-filter-summary"><h2>Filtres du bâtiment</h2><div>{context.filterSummary.map((entry) => <p key={entry.label}><span>{entry.label}</span><strong>{entry.value}</strong></p>)}</div></section> : null}
-        {canEditSelection ? <section className="component-group-selection-controls"><label><input type="checkbox" checked={selected} onChange={(event) => changeSelection('select', event.target.checked)} /> Sélectionner le groupe</label><label><input type="checkbox" checked={ignored} onChange={(event) => changeSelection('ignore', event.target.checked)} /> Ignorer le groupe</label>{selectionMessage ? <p role="status">{selectionMessage}</p> : null}</section> : null}
+        {canEditSelection ? <section className="component-group-selection-controls"><label><input type="checkbox" checked={selected} onChange={(event) => changeSelection('select', event.target.checked)} /> Sélectionner</label><label><input type="checkbox" checked={ignored} onChange={(event) => changeSelection('ignore', event.target.checked)} /> Ignore</label>{selectionMessage ? <p role="status">{selectionMessage}</p> : null}</section> : null}
         <section className="component-group-variants-section"><h2>Variantes correspondant aux filtres ({matching.length})</h2><ComparisonTable items={matching} lang={lang} matching fields={differingFields} zoneIndexes={zoneIndexes} catalog={catalog} /></section>
         {excluded.length ? <section className="component-group-variants-section is-excluded"><h2>Autres variantes du groupe ({excluded.length})</h2><p>Ces variantes ne participent pas à la plage du bâtiment.</p><ComparisonTable items={excluded} lang={lang} matching={false} fields={differingFields} zoneIndexes={zoneIndexes} catalog={catalog} /></section> : null}
       </> : null}

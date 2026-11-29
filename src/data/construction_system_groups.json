@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "id": "concrete",
+      "label": { "fr": "Béton", "de": "Beton", "en": "Concrete", "it": "Calcestruzzo" },
+      "systemIds": ["concrete"]
+    },
+    {
+      "id": "masonry",
+      "label": { "fr": "Maçonnerie", "de": "Mauerwerk", "en": "Masonry", "it": "Muratura" },
+      "systemIds": ["masonry"]
+    },
+    {
+      "id": "metal_frame",
+      "label": { "fr": "Métal ossature", "de": "Metallrahmenbau", "en": "Metal framing", "it": "Struttura a telaio metallico" },
+      "systemIds": ["light_gauge_steel_frame"]
+    },
+    {
+      "id": "timber_frame",
+      "label": { "fr": "Bois ossature", "de": "Holzrahmenbau", "en": "Timber framing", "it": "Struttura a telaio in legno" },
+      "systemIds": ["hollow_box_element", "ribs", "ribs_joists", "ribs_rafters", "stud"]
+    },
+    {
+      "id": "solid_timber",
+      "label": { "fr": "Bois massif", "de": "Massivholzbau", "en": "Solid timber", "it": "Legno massiccio" },
+      "systemIds": ["bresta_solid_timber_system", "bresta_solid_timber_system_planked_on_one_side", "solid_timber_derived_wood_products", "solid_wood_panel"]
+    },
+    {
+      "id": "timber_concrete",
+      "label": { "fr": "Bois-béton", "de": "Holz-Beton-Verbund", "en": "Timber-concrete", "it": "Legno-calcestruzzo" },
+      "systemIds": ["timber_concrete_composite_floor_tccf"]
+    }
+  ]
+}

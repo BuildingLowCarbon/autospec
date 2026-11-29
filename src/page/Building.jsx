@@ -10,6 +10,8 @@ import ComponentGroupCard from '../components/ComponentGroupCard';
 import { R_OPTIONS, EI_OPTIONS } from '../components/FireFilter';
 import RangeSlider from '../components/RangeSlider';
 import SourceSelector from '../components/SourceSelector';
+import BuildingFilterCriteria from '../components/BuildingFilterCriteria';
+import { buildingCriterionOptions, enabledBuildingFailures, isBuildingCriterionEnabled } from '../utils/buildingFilterCriteria';
 import LangContext from '../context/LangContext';
 import SelectedItemsContext from '../context/SelectedItemsContext';
 import translations from '../language/translations';
@@ -17,9 +19,11 @@ import sia3801 from '../data/sia380_1.json';
 import { getAcousticInsulation } from '../utils/acoustic';
 import { componentMatchesTaxonomy } from '../utils/componentTaxonomy';
 import {
-  getComponentStructureTypeId,
-  getComponentStructureTypeOptions,
-} from '../utils/componentStructureType';
+  getComponentStructureGroupId,
+  getComponentStructureGroupOptions,
+  normalizeStructureGroupSelection,
+} from '../utils/constructionSystemGroups';
+import { defaultBuildingSources } from '../utils/buildingSourceDefaults';
 import loadComponents, { fetchDbSources } from '../utils/loadComponents';
 import loadMaterials from '../utils/loadMaterials';
 import loadProducts from '../utils/loadProducts';
@@ -38,6 +42,7 @@ import {
 import './Building.css';
 import { separateUndergroundRoofState } from '../utils/buildingRoofState';
 import { assignSurfaceRow, surfaceRows } from '../utils/buildingSurfaceRows';
+import { isItemFullySelected, toggleMemberSelection, removeSelectedMembers, selectedMemberIds } from '../utils/buildingSelectionMembers';
 
 const PAGE_SIZE = 50;
 const BUILDING_STATE_STORAGE_KEY = 'autospec-building-state';
@@ -175,6 +180,7 @@ function Building({
   const [selectionHydrated, setSelectionHydrated] = useState(!projectMode);
   const [surfaces, setSurfaces] = useState(persistedState.surfaces ?? {});
   const [ignoredGroupIds, setIgnoredGroupIds] = useState(persistedState.ignoredGroupIds || []);
+  const [ignoredComponentIds, setIgnoredComponentIds] = useState(persistedState.ignoredComponentIds || []);
   const [criteriaState, setCriteriaState] = useState(persistedState.criteriaState ?? null);
   const selectedItems = projectMode ? projectSelectedItems : selectionContext.selectedItems;
   const setSelectedItems = projectMode ? setProjectSelectedItems : selectionContext.setSelectedItems;
@@ -215,14 +221,16 @@ function Building({
   const [sortBy, setSortBy] = useState(persistedState.sortBy ?? '');
   const [sortOrder, setSortOrder] = useState(persistedState.sortOrder ?? 'asc');
   const [filtersEnabled, setFiltersEnabled] = useState(persistedState.filtersEnabled ?? true);
-  const [selectedStructureTypes, setSelectedStructureTypes] = useState(
+  const [filterCriteriaByPart, setFilterCriteriaByPart] = useState(persistedState.filterCriteriaByPart ?? {});
+  const [groupComponents, setGroupComponents] = useState(persistedState.groupComponents ?? true);
+  const [selectedStructureTypes, setSelectedStructureTypes] = useState(normalizeStructureGroupSelection(
     Array.isArray(persistedState.structureTypesByPart?.[persistedState.selectedPart ?? 'roof'])
       ? persistedState.structureTypesByPart[persistedState.selectedPart ?? 'roof']
       : Array.isArray(persistedState.selectedStructureTypes) ? persistedState.selectedStructureTypes : [],
-  );
+  ));
   const [structureTypesByPart, setStructureTypesByPart] = useState(
     persistedState.structureTypesByPart && typeof persistedState.structureTypesByPart === 'object'
-      ? persistedState.structureTypesByPart
+      ? Object.fromEntries(Object.entries(persistedState.structureTypesByPart).map(([part, ids]) => [part, normalizeStructureGroupSelection(ids)]))
       : {},
   );
   const [selectedStructureMaterials, setSelectedStructureMaterials] = useState(
@@ -263,7 +271,10 @@ function Building({
   const recommendedUValue = ['roof', 'outer_walls'].includes(selectedPart)
     ? criteria.recommendedUValue
     : null;
-  const applicableThermalValues = [thermalUValueLimit, recommendedUValue]
+  const applicableThermalValues = [
+    isBuildingCriterionEnabled(filterCriteriaByPart, selectedPart, 'thermalLimit') ? thermalUValueLimit : null,
+    isBuildingCriterionEnabled(filterCriteriaByPart, selectedPart, 'thermalRecommended') ? recommendedUValue : null,
+  ]
     .map(finiteNumber)
     .filter((value) => value !== null);
   const appliedThermalUValue = applicableThermalValues.length
@@ -305,7 +316,7 @@ function Building({
         setSelectedSources((current) => (
           Array.isArray(persistedState.selectedSources)
             ? current.filter((source) => options.some((option) => option.value === source))
-            : options.map((option) => option.value)
+            : defaultBuildingSources(options, projectMode)
         ));
       } finally {
         if (!cancelled) setLoading(false);
@@ -327,12 +338,13 @@ function Building({
         sortBy,
         sortOrder,
         filtersEnabled,
+        filterCriteriaByPart,
         selectedStructureTypes,
       }));
     } catch (error) {
       // Storage can be unavailable (for example in private browsing); the page remains usable.
     }
-  }, [advancedOpen, advancedRanges, filtersEnabled, projectMode, roofType, selectedPart, selectedSources, selectedStructureTypes, sortBy, sortOrder]);
+  }, [advancedOpen, advancedRanges, filtersEnabled, filterCriteriaByPart, projectMode, roofType, selectedPart, selectedSources, selectedStructureTypes, sortBy, sortOrder]);
 
   const bounds = useMemo(() => ({
     thickness: extent(data, (item) => item.thickness_mm, [0, 1000]),
@@ -373,8 +385,10 @@ function Building({
     setSortBy('');
     setSortOrder('asc');
     setFiltersEnabled(true);
-    setSelectedSources(sourceOptions.map((option) => option.value));
-    setSelectedStructureTypes(getComponentStructureTypeOptions(data, lang).map((option) => option.value));
+    setFilterCriteriaByPart({});
+    setGroupComponents(true);
+    setSelectedSources(defaultBuildingSources(sourceOptions, projectMode));
+    setSelectedStructureTypes(getComponentStructureGroupOptions(data, lang).map((option) => option.value));
     if (projectMode) {
       setStructureTypesByPart({});
       setSelectedStructureMaterials([]);
@@ -401,7 +415,7 @@ function Building({
   );
 
   const structureTypeOptions = useMemo(
-    () => getComponentStructureTypeOptions(categoryData, lang),
+    () => getComponentStructureGroupOptions(categoryData, lang),
     [categoryData, lang],
   );
 
@@ -436,6 +450,8 @@ function Building({
       filtersEnabled,
       selectedStructureTypes,
       structureTypesByPart,
+      groupComponents,
+      filterCriteriaByPart,
       selectedStructureMaterials,
       structureMaterialsByPart,
       selectedInsulationMaterials,
@@ -445,6 +461,7 @@ function Building({
       selectedItemIds: selectedItems.map((item) => item.id),
       selectedGroups: selectedItems.filter((item) => item.__isComponentGroup).map(serializeGroupSelection),
       ignoredGroupIds,
+      ignoredComponentIds,
       surfaces,
     });
   }, [
@@ -452,11 +469,14 @@ function Building({
     advancedRanges,
     criteriaState,
     filtersEnabled,
+    groupComponents,
+    filterCriteriaByPart,
     onProjectStateChange,
     projectMode,
     roofType,
     selectedItems,
     ignoredGroupIds,
+    ignoredComponentIds,
     selectedPart,
     selectedSources,
     selectedStructureMaterials,
@@ -478,7 +498,7 @@ function Building({
 
   const availableCategoryData = useMemo(() => categoryData.filter((item) =>
     (!sourceOptions.length || !selectedSources.length || selectedSources.includes(item.__sourceFile || '')) &&
-    (!getComponentStructureTypeId(item) || selectedStructureTypes.includes(getComponentStructureTypeId(item)))
+    (!getComponentStructureGroupId(item) || selectedStructureTypes.includes(getComponentStructureGroupId(item)))
   ), [categoryData, selectedSources, selectedStructureTypes, sourceOptions.length]);
 
   const materialCatalog = useMemo(() => ({
@@ -551,7 +571,7 @@ function Building({
   const weightCandidatesByPart = useMemo(() => {
     const matchesCommonFilters = (item, partId) => {
       if (sourceOptions.length && selectedSources.length && !selectedSources.includes(item.__sourceFile || '')) return false;
-      const structureTypeId = getComponentStructureTypeId(item);
+      const structureTypeId = getComponentStructureGroupId(item);
       const partStructureTypes = partId === selectedPart
         ? selectedStructureTypes
         : structureTypesByPart[partId];
@@ -571,9 +591,9 @@ function Building({
       return passesRange(thickness, ranges.thickness) &&
         passesRange(gwp, ranges.gwp) &&
         passesRange(uValue, ranges.uValue) &&
-        passesRange(acoustic.rwCorrected, ranges.rw) &&
-        (partId !== 'floors' || passesRange(acoustic.lnwCorrected, ranges.lnw)) &&
-        (partId !== 'floors' || passesRange(span, ranges.span));
+        (!isBuildingCriterionEnabled(filterCriteriaByPart, partId, 'rw') || passesRange(acoustic.rwCorrected, ranges.rw)) &&
+        (partId !== 'floors' || !isBuildingCriterionEnabled(filterCriteriaByPart, partId, 'lnw') || passesRange(acoustic.lnwCorrected, ranges.lnw)) &&
+        (partId !== 'floors' || !isBuildingCriterionEnabled(filterCriteriaByPart, partId, 'span') || passesRange(span, ranges.span));
     };
 
     const result = {};
@@ -585,7 +605,7 @@ function Building({
       );
     });
     return result;
-  }, [data, filtersEnabled, getActiveFloorSpan, insulationMaterialsByPart, projectMode, ranges, roofType, selectedInsulationMaterials, selectedPart, selectedSources, selectedStructureMaterials, selectedStructureTypes, sourceOptions.length, structureMaterialsByPart, structureTypesByPart, selectedScreedMaterials, screedMaterialsByPart]);
+  }, [data, filtersEnabled, filterCriteriaByPart, getActiveFloorSpan, insulationMaterialsByPart, projectMode, ranges, roofType, selectedInsulationMaterials, selectedPart, selectedSources, selectedStructureMaterials, selectedStructureTypes, sourceOptions.length, structureMaterialsByPart, structureTypesByPart, selectedScreedMaterials, screedMaterialsByPart]);
 
   const buildingWeightResult = useMemo(
     () => calculateBuildingWeightInfo(criteria.building, selectedItems, weightCandidatesByPart),
@@ -604,6 +624,11 @@ function Building({
     };
   }, [buildingWeightResult]);
   const requiredWallLinearLoad = wallLinearLoads[selectedPart] ?? null;
+  const criterionOptions = buildingCriterionOptions({
+    part: selectedPart, thermalLimit: thermalUValueLimit, recommendedUValue,
+    wallLoad: requiredWallLinearLoad, fireR: fireThresholdR,
+    rwMin: criteria.acousticRwMin, lnwMax: criteria.acousticLnwMax, span: criteria.requiredSpan,
+  });
 
   const getItemFilterFailures = useCallback((item) => {
     const failures = new Set();
@@ -647,15 +672,15 @@ function Building({
       if (!passesRequiredSpan || !passesAdvancedSpan) failures.add(`span:${fireThresholdR}`);
     }
     if (!passesWallLinearResistance) failures.add(`linearResistance:${fireThresholdR}`);
-    if (!passesFire) {
+    if (!passesFire && isBuildingCriterionEnabled(filterCriteriaByPart, selectedPart, 'fire')) {
       if (!fireRPasses) {
         failures.add('fireR');
         if (item.categoryId === 'floor_assembly') failures.add(`span:${fireThresholdR}`);
       }
       if (!fireEIPasses) failures.add('fireEI');
     }
-    return failures;
-  }, [appliedThermalUValue, criteria, fireThresholdEI, fireThresholdR, getActiveFloorSpan, ranges, requiredWallLinearLoad, selectedPart]);
+    return enabledBuildingFailures(failures, filterCriteriaByPart, selectedPart);
+  }, [appliedThermalUValue, criteria, filterCriteriaByPart, fireThresholdEI, fireThresholdR, getActiveFloorSpan, ranges, requiredWallLinearLoad, selectedPart]);
 
   const filteredData = useMemo(
     () => materialFilteredCategoryData.filter((item) => getItemFilterFailures(item).size === 0),
@@ -675,8 +700,14 @@ function Building({
           .flatMap((group) => group.__groupMembers);
       });
     }
+    if (projectMode && ignoredComponentIds.length) {
+      const ignored = new Set(ignoredComponentIds);
+      Object.keys(result).forEach((partId) => {
+        result[partId] = result[partId].filter((item) => !ignored.has(item.id));
+      });
+    }
     return result;
-  }, [displayedData, ignoredGroupIds, projectMode, selectedPart, weightCandidatesByPart]);
+  }, [displayedData, ignoredGroupIds, ignoredComponentIds, projectMode, selectedPart, weightCandidatesByPart]);
 
   const analysisSelectedItems = useMemo(() => selectedItems.map((item) => {
     // A selected group is the set of variants chosen at selection time.
@@ -747,8 +778,8 @@ function Building({
     if (sortBy === 'span' && selectedPart !== 'floors') setSortBy('');
   }, [selectedPart, sortBy]);
 
-  useEffect(() => setPage(0), [criteria, filtersEnabled, ranges, selectedInsulationMaterials, selectedPart, selectedSources, selectedStructureMaterials, selectedScreedMaterials, sortBy, sortOrder]);
-  const cardData = projectMode ? groupedData : sortedData;
+  useEffect(() => setPage(0), [criteria, filtersEnabled, groupComponents, ranges, selectedInsulationMaterials, selectedPart, selectedSources, selectedStructureMaterials, selectedScreedMaterials, sortBy, sortOrder]);
+  const cardData = projectMode && groupComponents ? groupedData : sortedData;
   const totalPages = Math.max(1, Math.ceil(cardData.length / PAGE_SIZE));
   const visibleData = cardData.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
@@ -763,6 +794,15 @@ function Building({
     if (result.unselectedIds.length) setSelectedItems((current) => current.filter((item) => !result.unselectedIds.includes(item.id)));
   };
   const updateGroupSelection = (group, action, checked) => {
+    if (action === 'ignore') {
+      const memberIds = new Set(group.__groupMembers.map((member) => member.id));
+      setIgnoredComponentIds((current) => checked ? [...new Set([...current, ...memberIds])] : current.filter((id) => !memberIds.has(id)));
+    }
+    if (action === 'ignore' && checked) {
+      setSelectedItems((current) => removeSelectedMembers(current, new Set(group.__groupMembers.map((member) => member.id))));
+      setIgnoredGroupIds((current) => [...new Set([...current, selectableItemIdentity(group)])]);
+      return;
+    }
     const descriptor = { ...serializeGroupSelection(group), filterSummary: group.__filterSummary || currentFilterSummary() };
     const next = action === 'ignore'
       ? setGroupIgnored(selectionState, descriptor, checked)
@@ -771,7 +811,14 @@ function Building({
     const restored = next.selectedGroups.map((saved) => restoreGroupSelection(saved, data, lang)).filter(Boolean);
     setSelectedItems((current) => [...current.filter((item) => !item.__isComponentGroup), ...restored]);
   };
-  const eligibleGroups = groupedData.filter((group) => !ignoredGroupIds.includes(selectableItemIdentity(group)));
+  const ignoredMemberIds = new Set([
+    ...ignoredComponentIds,
+    ...groupedData.filter((group) => ignoredGroupIds.includes(selectableItemIdentity(group))).flatMap((group) => group.__groupMembers.map((member) => member.id)),
+  ]);
+  const eligibleComponents = sortedData.filter((item) => !ignoredMemberIds.has(item.id));
+  const eligibleGroups = groupBuildingComponents(eligibleComponents, lang);
+  const selectionForTarget = surfaceTarget ? selectedItems.filter((item) => item.id === surfaceTarget.assignedItemId) : selectedItems;
+  const allComponentsSelected = eligibleComponents.length > 0 && isItemFullySelected(selectionForTarget, { __isComponentGroup: true, __groupMembers: eligibleComponents });
   const eligibleIdentities = eligibleGroups.map(selectableItemIdentity).sort().join('|');
   const selectedCollection = selectedItems.find((item) => item.__isGroupCollection
     && item.__childGroups.map(selectableItemIdentity).sort().join('|') === eligibleIdentities);
@@ -781,17 +828,46 @@ function Building({
       return;
     }
     if (!checked) {
-      if (selectedCollection) setSelectedItems((current) => current.filter((item) => item.id !== selectedCollection.id));
+      const ids = new Set(eligibleComponents.map((item) => item.id));
+      setSelectedItems((current) => surfaceTarget
+        ? current.flatMap((item) => item.id === surfaceTarget.assignedItemId ? removeSelectedMembers([item], ids) : [item])
+        : removeSelectedMembers(current, ids));
       return;
     }
     if (!eligibleGroups.length) return;
-    const collection = makeGroupCollection(eligibleGroups.map((group) => ({ ...group, __filterSummary: currentFilterSummary() })));
-    const identities = new Set(eligibleGroups.map(selectableItemIdentity));
-    setSelectedItems((current) => [...current.filter((item) => !identities.has(selectableItemIdentity(item))), collection]);
+    const alreadySelected = selectedMemberIds(surfaceTarget ? [] : selectedItems);
+    const missingGroups = groupBuildingComponents(eligibleComponents.filter((item) => !alreadySelected.has(item.id)), lang);
+    if (!missingGroups.length) return;
+    const collection = makeGroupCollection(missingGroups.map((group) => ({ ...group, __filterSummary: currentFilterSummary() })));
+    setSelectedItems((current) => [...current, collection]);
+  };
+
+  const clearIgnoredForItem = (item) => {
+    const ids = new Set(item.__isComponentGroup ? item.__groupMembers.map((member) => member.id) : [item.id]);
+    const groupIds = new Set(groupedData.filter((group) => group.__groupMembers.some((member) => ids.has(member.id))).map(selectableItemIdentity));
+    setIgnoredComponentIds((current) => [...ignoredMemberIds].filter((id) => !ids.has(id)));
+    setIgnoredGroupIds((current) => current.filter((id) => !groupIds.has(id) && id !== selectableItemIdentity(item)));
+  };
+
+  const toggleIgnoredComponent = (item, checked) => {
+    if (!checked) return clearIgnoredForItem(item);
+    setIgnoredComponentIds((current) => [...new Set([...current, item.id])]);
+    setSelectedItems((current) => removeSelectedMembers(current, new Set([item.id])));
   };
 
   const toggleSelectedItem = (item) => {
+    if (projectMode) clearIgnoredForItem(item);
+    if (projectMode && !surfaceTarget) {
+      setSelectedItems((current) => toggleMemberSelection(current, item.__isComponentGroup ? { ...item, __filterSummary: currentFilterSummary() } : item));
+      if (item.__isComponentGroup) setIgnoredGroupIds((current) => current.filter((id) => id !== selectableItemIdentity(item)));
+      return;
+    }
     if (surfaceTarget) {
+      const assigned = selectedItems.find((selected) => selected.id === surfaceTarget.assignedItemId);
+      if (assigned && isItemFullySelected([assigned], item)) {
+        setSelectedItems((current) => current.flatMap((selected) => selected.id === assigned.id ? toggleMemberSelection([selected], item) : [selected]));
+        return;
+      }
       const existing = selectedItems.find((selected) => selectableItemIdentity(selected) === selectableItemIdentity(item));
       if (existing) assignExistingSurfaceItem(surfaceTarget.assignedItemId === existing.id ? null : existing.id);
       else setSelectedItems((current) => [...current, item.__isComponentGroup ? { ...item, __filterSummary: currentFilterSummary() } : item]);
@@ -817,6 +893,7 @@ function Building({
       { label: 'Système constructif', value: selectedLabels(structureTypeOptions, selectedStructureTypes, t.all) },
       { label: 'Matériau de la structure', value: selectedLabels(structureMaterialOptions, selectedStructureMaterials, t.all) },
       { label: 'Matériau isolant', value: selectedLabels(insulationMaterialOptions, selectedInsulationMaterials, t.all) },
+      ...criterionOptions.map((option) => ({ label: option.label, value: `${option.value} — ${isBuildingCriterionEnabled(filterCriteriaByPart, selectedPart, option.id) ? 'Activé' : 'Désactivé'}` })),
     ];
     if (['floors', 'floor_screed'].includes(selectedPart)) summary.push({ label: 'Matériau de la chape', value: selectedLabels(screedMaterialOptions, selectedScreedMaterials, t.all) });
     if (filtersEnabled) {
@@ -965,9 +1042,10 @@ function Building({
           <section className="building-results">
               <div className="building-results-header">
                 <h2>
-                  {activePart.label} — {projectMode ? `${groupedData.length} groupe${groupedData.length > 1 ? 's' : ''} · ` : ''}{displayedData.length} / {availableCategoryData.length} résultat{availableCategoryData.length > 1 ? 's' : ''}
+                  {activePart.label} — {projectMode && groupComponents ? `${groupedData.length} groupe${groupedData.length > 1 ? 's' : ''} · ` : ''}{displayedData.length} / {availableCategoryData.length} résultat{availableCategoryData.length > 1 ? 's' : ''}
                 </h2>
                 <div className="building-sort-controls">
+                  {projectMode ? <label className="building-filter-toggle"><input type="checkbox" checked={groupComponents} onChange={(event) => setGroupComponents(event.target.checked)} /><span>Grouper</span></label> : null}
                   <label className="building-filter-toggle">
                     <input
                       type="checkbox"
@@ -976,6 +1054,10 @@ function Building({
                     />
                     <span>{t.filter_results ?? 'Filtrer'}</span>
                   </label>
+                  <BuildingFilterCriteria key={selectedPart} options={criterionOptions}
+                    enabled={(id) => isBuildingCriterionEnabled(filterCriteriaByPart, selectedPart, id)}
+                    onChange={(id, checked) => setFilterCriteriaByPart((current) => ({ ...current, [selectedPart]: { ...current[selectedPart], [id]: checked } }))}
+                  />
                   <label>
                     <span>Trier par</span>
                     <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
@@ -1039,24 +1121,28 @@ function Building({
               )}
               {loading ? <p>Chargement…</p> : null}
               {!loading && displayedData.length === 0 ? <p>Aucun composant disponible dans cette catégorie et ces sources.</p> : null}
-              {projectMode ? <div><label className="building-select-filtered"><input type="checkbox" checked={Boolean(selectedCollection && (!surfaceTarget || surfaceTarget.assignedItemId === selectedCollection.id))} disabled={!eligibleGroups.length} onChange={(event) => toggleFilteredGroups(event.target.checked)} /> Sélectionner les groupes filtrés ({eligibleGroups.length})</label><p className="building-muted">Une surface commune et une plage d’impact pour tous les groupes retenus. Les groupes ignorés sont exclus.</p></div> : null}
+              {projectMode ? <div><label className="building-select-filtered"><input type="checkbox" checked={allComponentsSelected} disabled={!eligibleComponents.length} onChange={(event) => toggleFilteredGroups(event.target.checked)} /> {t.select_all_components ?? 'Sélectionner tous les composants ci-dessous'} ({eligibleComponents.length})</label><p className="building-muted">Une surface commune et une plage d’impact pour les composants retenus. Les composants ignorés sont exclus.</p></div> : null}
               <div className="building-results-grid">
-                {visibleData.map((item) => projectMode ? (
+                {visibleData.map((item) => projectMode && groupComponents ? (
                   <ComponentGroupCard
                     key={item.id}
                     group={item}
-                    selected={surfaceTarget ? selectedItems.some((selected) => selected.id === surfaceTarget.assignedItemId && selectableItemIdentity(selected) === selectableItemIdentity(item)) : hasSelectedGroup(selectionState, serializeGroupSelection(item))}
-                    ignored={ignoredGroupIds.includes(selectableItemIdentity(item))}
+                    selected={isItemFullySelected(surfaceTarget ? selectedItems.filter((selected) => selected.id === surfaceTarget.assignedItemId) : selectedItems, item)}
+                    ignored={item.__groupMembers.every((member) => ignoredMemberIds.has(member.id))}
                     onIgnore={(checked) => updateGroupSelection(item, 'ignore', checked)}
                     onToggle={() => toggleSelectedItem(item)}
                     onDetails={() => openGroupDetails(item)}
                     t={t}
+                    lang={lang}
+                    getItemFilterFailures={filtersEnabled ? null : getItemFilterFailures}
                   />
                 ) : (
                   <ComponentCard
                     key={item.id}
                     item={item}
-                    selected={selectedItems.some((selected) => selected.id === item.id)}
+                    ignored={projectMode && ignoredMemberIds.has(item.id)}
+                    onIgnore={projectMode ? (checked) => toggleIgnoredComponent(item, checked) : undefined}
+                    selected={projectMode ? isItemFullySelected(surfaceTarget ? selectedItems.filter((selected) => selected.id === surfaceTarget.assignedItemId) : selectedItems, item) : selectedItems.some((selected) => selected.id === item.id)}
                     onToggle={() => toggleSelectedItem(item)}
                     onDetails={() => navigate(`/element/${item.id}`)}
                     lang={lang}
