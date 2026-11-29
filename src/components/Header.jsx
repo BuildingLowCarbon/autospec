@@ -24,10 +24,12 @@ function Header() {
       flexWrap: 'wrap',
       boxSizing: 'border-box',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        <h1 style={{ margin: 0, fontSize: '25px', fontWeight: 'bold' }}>AutoSpec</h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+        <h1 style={{ margin: 0, fontSize: '25px', fontWeight: 'bold' }}><Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>AutoSpec</Link></h1>
         <Link to="/" style={{ color: '#222' }}>Filtres</Link>
         <Link to="/building" style={{ color: '#222' }}>Building</Link>
+        {can('dashboard') && <Link to="/statistics" style={{ color: '#222' }}>Statistiques</Link>}
+        {user && <Link to="/my-buildings" style={{ color: '#222' }}>My Buildings</Link>}
         {can('dashboard') && <Link to="/dashboard" style={{ color: '#222' }}>Dashboard</Link>}
       </div>
 

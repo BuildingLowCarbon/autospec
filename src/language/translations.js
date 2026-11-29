@@ -1,5 +1,9 @@
 const translations = {
   fr: {
+    selected_label: "Sélectionner",
+    ignore_label: "Ignorer",
+    ignore_group_label: "Ignore",
+    select_all_components: "Sélectionner tous les composants ci-dessous",
     acoustic_insulation: "Isolation acoustique",
     acoustic_insulation_Rw: "isolation acoustique Rw (dB)",
     acoustic_insulation_Lnw: "isolation acoustique Ln,w (dB)",
@@ -82,6 +86,10 @@ const translations = {
     width: "Largeur",
   },
   de: {
+    selected_label: "Auswählen",
+    ignore_label: "Ignorieren",
+    ignore_group_label: "Ignorieren",
+    select_all_components: "Alle untenstehenden Bauteile auswählen",
     acoustic_insulation: "Schalldämmung",
     acoustic_insulation_Rw: "Schalldämmung Rw (dB)",
     acoustic_insulation_Lnw: "Schalldämmung Ln,w (dB)",
@@ -164,6 +172,10 @@ const translations = {
     width: "Breite",
   },
   it: {
+    selected_label: "Selezionare",
+    ignore_label: "Ignorare",
+    ignore_group_label: "Ignorare",
+    select_all_components: "Selezionare tutti i componenti qui sotto",
     acoustic_insulation: "Isolamento acustico",
     acoustic_insulation_Rw: "Isolamento acustico Rw (dB)",
     acoustic_insulation_Lnw: "Isolamento acustico Ln,w (dB)",
@@ -246,6 +258,10 @@ const translations = {
     width: "Larghezza",
   },
   en: {
+    selected_label: "Select",
+    ignore_label: "Ignore",
+    ignore_group_label: "Ignore",
+    select_all_components: "Select all components below",
     acoustic_insulation: "Acoustic insulation",
     acoustic_insulation_Rw: "Acoustic insulation Rw (dB)",
     acoustic_insulation_Lnw: "Acoustic insulation Ln,w (dB)",

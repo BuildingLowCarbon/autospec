@@ -18,9 +18,10 @@ import ENtebTool from '../components/ENteb/ENteb_tool';
 import { getAcousticInsulation } from '../utils/acoustic';
 import publicBase from '../utils/publicBase';
 import {
-  getComponentStructureTypeId,
-  getComponentStructureTypeOptions,
-} from '../utils/componentStructureType';
+  getComponentStructureGroupId,
+  getComponentStructureGroupOptions,
+  normalizeStructureGroupSelection,
+} from '../utils/constructionSystemGroups';
 
 const valueSatisfies = (itemValue, selectedValue, scale) => {
   const selectedIdx = scale.indexOf(selectedValue);
@@ -185,7 +186,7 @@ function App() {
   const [categoryOptions, setCategoryOptions] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(persistedFilters.selectedCategory ?? '');
   const [selectedStructureTypes, setSelectedStructureTypes] = useState(
-    Array.isArray(persistedFilters.selectedStructureTypes) ? persistedFilters.selectedStructureTypes : []
+    normalizeStructureGroupSelection(Array.isArray(persistedFilters.selectedStructureTypes) ? persistedFilters.selectedStructureTypes : [])
   );
   const [sourceOptions, setSourceOptions] = useState([]);
   const [selectedSources, setSelectedSources] = useState(
@@ -336,7 +337,7 @@ function App() {
     fetchData();
   }, [persistedFilters]);
 
-  const structureTypeOptions = useMemo(() => getComponentStructureTypeOptions(
+  const structureTypeOptions = useMemo(() => getComponentStructureGroupOptions(
     data.filter((item) => !selectedCategory || item.categoryId === selectedCategory),
     lang,
   ), [data, lang, selectedCategory]);
@@ -424,7 +425,7 @@ function App() {
       const lnwAllowed = !lnwFilterActive || !hasLnwVal || (lnwVal >= selectedAcousticLnw[0] && lnwVal <= selectedAcousticLnw[1]);
       const sourceFile = item.__sourceFile || '';
       const sourceAllowed = selectedSources.length > 0 && selectedSources.includes(sourceFile);
-      const structureTypeId = getComponentStructureTypeId(item);
+      const structureTypeId = getComponentStructureGroupId(item);
       const structureTypeAllowed = !structureTypeId || selectedStructureTypes.includes(structureTypeId);
       return (
         (thickness === null || (thickness >= selectedThickness[0] && thickness <= selectedThickness[1])) &&
@@ -460,7 +461,7 @@ function App() {
       const inCategory = selectedCategory ? item.categoryId === selectedCategory : true;
       const src = item.__sourceFile || '';
       const inSource = selectedSources.length > 0 && selectedSources.includes(src);
-      const structureTypeId = getComponentStructureTypeId(item);
+      const structureTypeId = getComponentStructureGroupId(item);
       const inStructureType = !structureTypeId || selectedStructureTypes.includes(structureTypeId);
       return inCategory && inSource && inStructureType;
     });
@@ -707,7 +708,7 @@ function App() {
     setSortBy('');
     setSortOrder('asc');
     setSelectedCategory('');
-    setSelectedStructureTypes(getComponentStructureTypeOptions(data, lang).map((option) => option.value));
+    setSelectedStructureTypes(getComponentStructureGroupOptions(data, lang).map((option) => option.value));
     setSelectedSources(sourceOptions.map((option) => option.value));
     setSelectedThickness([...thicknessRange]);
     setSelectedGwp([...gwpRange]);
