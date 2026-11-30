@@ -10102,10 +10102,10 @@
     "parent": null,
     "serialNo": null,
     "categoryId": "outer_wall",
-    "thickness_mm": 355,
-    "weight_kg_m2": 117.006,
-    "uValue_W_m2K": 0.1640954816674237,
-    "gwp_kgco2e_m2": 90.98263600000001,
+    "thickness_mm": 368.5,
+    "weight_kg_m2": 114.06225,
+    "uValue_W_m2K": 0.16399081641103802,
+    "gwp_kgco2e_m2": 86.64354850000001,
     "spanMax_m": null,
     "claddingId": null,
     "sheathingId": null,
@@ -10172,16 +10172,17 @@
           "time_fire_start_min": null,
           "time_burning_min": null,
           "ecccId": "E02.03",
-          "ecccDescription": "Bardages"
+          "ecccDescription": "Bardages",
+          "kbobId": "06.012"
         },
         {
           "order": 1,
           "structure": "on-lying",
           "productId": "37CF0E2B-7BD1-4E16-8A73-ED7697F180AD",
           "fiberDirection": null,
-          "thickness_mm": 1.5,
-          "width_mm": null,
-          "spacing_mm": null,
+          "thickness_mm": 15,
+          "width_mm": 15,
+          "spacing_mm": 200,
           "translations": {
             "fr": {
               "name": "",
@@ -10200,17 +10201,18 @@
               "description": ""
             }
           },
-          "weight_kg_m2": 11.775,
-          "gwp_kgco2e_m2": 17.35635,
-          "thermalResistance_m2K_W": 0.00003,
+          "weight_kg_m2": 8.831249999999999,
+          "gwp_kgco2e_m2": 13.017262499999998,
+          "thermalResistance_m2K_W": 0.0003,
           "isSupportStructure": false,
-          "baseGwp_kgco2e_m2": 8.678175,
+          "baseGwp_kgco2e_m2": 6.508631249999999,
           "serviceLife_years": 40,
           "replacementFactor": 2,
           "time_fire_start_min": null,
           "time_burning_min": null,
           "ecccId": "E02.03",
-          "ecccDescription": "Bardages"
+          "ecccDescription": "Bardages",
+          "kbobId": "06.012"
         },
         {
           "order": 2,
@@ -10248,7 +10250,8 @@
           "time_fire_start_min": null,
           "time_burning_min": null,
           "ecccId": "E02.03",
-          "ecccDescription": "Bardages"
+          "ecccDescription": "Bardages",
+          "kbobId": "10.009"
         },
         {
           "order": 3,
@@ -10286,7 +10289,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 30,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": "07.011"
         },
         {
           "order": 4,
@@ -10301,7 +10305,7 @@
           "time_fire_start_min": 30,
           "isSupportStructure": false,
           "protectsSupportSidesFromFire": true,
-          "kbobId": null,
+          "kbobId": "10.008",
           "ecccId": "C02.01",
           "ecccDescription": "Parois porteuses extérieures",
           "translations": {
@@ -10365,7 +10369,8 @@
           "serviceLife_years": 60,
           "replacementFactor": 1,
           "time_fire_start_min": 30,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": "07.013"
         },
         {
           "order": 6,
@@ -10403,7 +10408,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 30,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": "07.011"
         },
         {
           "order": 7,
@@ -10441,7 +10447,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 15,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "kbobId": "03.008"
         },
         {
           "order": 8,
@@ -10479,7 +10486,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 15
+          "time_burning_min": 15,
+          "kbobId": "04.001"
         },
         {
           "order": 9,
@@ -10517,7 +10525,8 @@
           "serviceLife_years": 30,
           "replacementFactor": 2,
           "time_fire_start_min": 0,
-          "time_burning_min": 0
+          "time_burning_min": 0,
+          "kbobId": "14.001"
         }
       ],
       "systemTypeId": "stud"
